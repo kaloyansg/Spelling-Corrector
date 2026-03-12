@@ -1,110 +1,129 @@
 # Spelling Corrector
 
-Курсов проект по **Изкуствен интелект**  
-Факултет по математика и информатика  
-Софийски университет „Св. Климент Охридски“
+Course project in **Artificial Intelligence**\
+Faculty of Mathematics and Informatics\
+Sofia University "St. Kliment Ohridski"
 
-**Студент:** Калоян Светославов Георгиев, 8MI0400123  
-**Година:** 2025  
+**Student:** Kaloyan Svetoslavov Georgiev, 8MI0400123\
+**Year:** 2025
 
----
+------------------------------------------------------------------------
 
-## 📌 Формулировка на задачата
+## 📌 Problem Description
 
-Целта на проекта е да се разработи програма за автоматична правописна корекция на въведен текст.  
-Системата трябва да:
-- приема потребителски вход (дума или текст),
-- анализира всяка дума,
-- при необходимост да предлага корекция, базирана на вероятностен езиков модел.
+The goal of this project is to develop a program for automatic spelling
+correction of input text.\
+The system should: - accept user input (a word or text), - analyze each
+word, - when necessary, suggest a correction based on a probabilistic
+language model.
 
-Моделът се изгражда чрез предварителна обработка на голям текстов източник (`source.txt`), съдържащ представителни езикови данни. Основната цел е поправка на най-често срещаните правописни грешки чрез избор на най-вероятната дума в дадения контекст.
+The model is built through preprocessing of a large text source
+(`source.txt`) containing representative language data. The main
+objective is to correct the most common spelling mistakes by selecting
+the most probable word in a given context.
 
----
+------------------------------------------------------------------------
 
-## ⚙️ Използвани алгоритми
+## ⚙️ Algorithms Used
 
-Речникът се изгражда чрез анализ на входен текстов файл (`source.txt`):
-- нормализиране на думите (малки букви),
-- преброяване на срещанията им,
-- изграждане на речник с честоти и общ брой думи (използва се за вероятностни изчисления).
+The dictionary is built by analyzing an input text file
+(`source.txt`): - normalization of words (lowercase), - counting their
+occurrences, - building a dictionary with frequencies and the total
+number of words (used for probability calculations).
 
-### Етапи на корекция:
-1. **Генериране на мутации** – възможни варианти на грешната дума чрез:
-   - изтриване на символ,
-   - размяна на съседни символи,
-   - замяна на символ с друг,
-   - добавяне на символ.
-   
-2. **Използвани функции:**
-   - `mutations1(word)` – всички думи с една грешка.
-   - `mutations2(word)` – думи с две грешки (рекурсивно прилагане на `mutations1`).
-   
-3. **Филтриране на известни думи** – чрез `knownWords()` се избират само валидни думи от речника.
+### Correction Steps
 
-4. **Избор на най-вероятна дума** – от филтрираните се избира тази с най-висока честота.
+1.  **Generating mutations** -- possible variants of the incorrect word
+    through:
 
----
+    -   deleting a character,
+    -   swapping adjacent characters,
+    -   replacing a character with another,
+    -   inserting a character.
 
-## 🖥️ Описание на програмната реализация
+2.  **Functions used:**
 
-Основни компоненти:
+    -   `mutations1(word)` -- all words with one error.
+    -   `mutations2(word)` -- words with two errors (recursive
+        application of `mutations1`).
 
-- `generateDictionary()` – изгражда речника от `source.txt`:
-  - нормализира думите,
-  - брои срещанията,
-  - записва общия брой думи.
-- `tokenize()` – разделя входния текст на думи, цифри и пунктуация, като нормализира буквите.
-- `correctWord(word)` – основна функция за корекция:
-  - извиква `mutations1()` и `mutations2()`,
-  - филтрира чрез `knownWords()`,
-  - избира дума с най-висока вероятност.
-- `mutations1()` и `mutations2()` – генерират варианти с една или две грешки.
-- `knownWords()` – връща само думите от речника.
-- `sourceWordsNum` – глобална променлива, съдържаща общия брой думи (използва се за вероятности).
+3.  **Filtering known words** -- `knownWords()` selects only valid words
+    from the dictionary.
 
-Програмата връща резултата с правилни пунктуации и главни букви (напр. “I” винаги е с главна буква, изреченията започват с главна буква).
+4.  **Choosing the most probable word** -- from the filtered candidates,
+    the one with the highest frequency is selected.
 
----
+------------------------------------------------------------------------
 
-## 📖 Примери
+## 🖥️ Program Implementation
 
-### Пример 1
-**Вход:**  
-```
-I saiyd tu the ladi thad I ws noot the one, buut shi sayd I wus.
-```
-**Изход:**  
-```
-I said to the lady that I was not the one, but she said I was.
-```
+Main components:
 
----
+-   `generateDictionary()` -- builds the dictionary from `source.txt`:
+    -   normalizes the words,
+    -   counts occurrences,
+    -   stores the total number of words.
+-   `tokenize()` -- splits the input text into words, numbers, and
+    punctuation while normalizing letters.
+-   `correctWord(word)` -- the main correction function:
+    -   calls `mutations1()` and `mutations2()`,
+    -   filters using `knownWords()`,
+    -   selects the word with the highest probability.
+-   `mutations1()` and `mutations2()` -- generate variants with one or
+    two errors.
+-   `knownWords()` -- returns only words present in the dictionary.
+-   `sourceWordsNum` -- a global variable containing the total number of
+    words (used for probability calculations).
 
-### Пример 2
-**Вход:**  
-```
-I realy like programing in pyton.
-```
-**Изход:**  
-```
-I really like programming in python.
-```
+The program returns the result while preserving correct punctuation and
+capitalization (e.g., "I" is always capitalized and sentences begin with
+a capital letter).
 
-**Обяснение:**  
-- “realy” → “really” (добавяне на „l“)  
-- “programing” → “programming” (добавяне на „m“)  
-- “pyton” → “python” (добавяне на „h“)  
+------------------------------------------------------------------------
 
----
+## 📖 Examples
 
-### Пример 3 – избор на различен речник
-При използване на речник от медицински статии:  
-- “tummor” → “tumor” (американски английски)  
-- или → “tumour” (британски английски), според корпуса.
+### Example 1
 
----
+**Input:**
 
-## 📚 Литература
+    I saiyd tu the ladi thad I ws noot the one, buut shi sayd I wus.
 
-- Norvig, Peter. *How to Write a Spelling Corrector*, http://norvig.com/spell-correct.html (достъп: 1 юни 2025 г.)
-- Входният `source.txt` файл – текстов корпус, съдържащ представителен езиков материал (напр. Project Gutenberg, научни публикации или новинарски сайтове).
+**Output:**
+
+    I said to the lady that I was not the one, but she said I was.
+
+------------------------------------------------------------------------
+
+### Example 2
+
+**Input:**
+
+    I realy like programing in pyton.
+
+**Output:**
+
+    I really like programming in python.
+
+**Explanation:**\
+- "realy" → "really" (adding "l")\
+- "programing" → "programming" (adding "m")\
+- "pyton" → "python" (adding "h")
+
+------------------------------------------------------------------------
+
+### Example 3 -- Using a Different Dictionary
+
+When using a dictionary built from medical articles:\
+- "tummor" → "tumor" (American English)\
+- or → "tumour" (British English), depending on the corpus.
+
+------------------------------------------------------------------------
+
+## 📚 References
+
+-   Norvig, Peter. *How to Write a Spelling Corrector*,
+    http://norvig.com/spell-correct.html (accessed: June 1, 2025).
+-   The input `source.txt` file -- a text corpus containing
+    representative language material (e.g., Project Gutenberg,
+    scientific publications, or news websites).
